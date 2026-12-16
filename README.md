@@ -105,4 +105,4 @@ The [workflow](.github/workflows/android.yml) runs manually and needs no custom 
 
 Use the same wrapper and JDK on both machines. Re-run the failing task with `--stacktrace` if needed. Change one variable at a time. Share only the failing task, relevant error lines, versions and a minimal example. Remove usernames, internal URLs, credentials and signing material first.
 
-[Gradle repository guidance](https://docs.gradle.org/8.10.2/userguide/centralizing_repositories.html) · [AAPT2](https://developer.android.com/tools/aapt2) · [apksigner](https://developer.android.com/tools/apksigner)
+[Gradle repository guidance](https://docs.gradle.org/current/userguide/centralizing_repositories.html) · [AAPT2](https://developer.android.com/tools/aapt2) · [apksigner](https://developer.android.com/tools/apksigner)
