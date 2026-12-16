@@ -52,3 +52,15 @@ The [local signature log](signature.txt) belongs to a separate local build with 
 **Passed on one physical Android phone, as reported by the tester.** The tester downloaded the artifact directly from [run 49893393513](https://github.com/NaagDev/github-actions-build-rescue/actions/runs/49893393513), extracted `build-rescue-debug.apk`, transferred it to the phone, installed it and successfully opened Build Rescue.
 
 The tester performed this check manually after the workflow finished. The hashes above identify the independently checked download. No separate checksum was recorded on the phone. This test covered initial launch on one device. Extended runtime stability, compatibility across devices and production signing were outside its scope.
+
+### Screenshot review
+
+Three screenshots supplied by the tester support the manual test record. The original screenshots are excluded from the repository for privacy.
+
+| Stage | Visible evidence |
+| --- | --- |
+| Extraction | File Explorer lists `build-rescue-debug.apk` in the extracted artifact folder. |
+| Installation | The Android launcher shows an icon with the shortened label “Build Res…”, consistent with the [application label](../src/main/AndroidManifest.xml). |
+| First launch | The open app displays “NaagDev”, “Build Rescue” and “Technical demo” in centered green text matching [MainActivity](../src/main/java/dev/naag/rescue/MainActivity.java). |
+
+The screenshots support the tester’s account of installation and launch. The workflow record and downloaded file checks establish artifact integrity. The screenshots alone cannot identify the exact bytes installed on the phone.

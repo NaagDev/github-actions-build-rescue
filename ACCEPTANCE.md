@@ -24,7 +24,7 @@ The original runner could not find `sdkmanager`. The fix checks installed SDK pa
 
 [APK checksums, certificate fingerprint and manual test record](evidence/actions.md)
 
-The device result comes from the tester’s report. The test did not assess extended runtime stability, production signing or compatibility across a range of devices.
+The device result comes from the tester’s report and [review of three screenshots](evidence/actions.md#screenshot-review) showing the extracted APK, launcher entry and open app. The test did not assess extended runtime stability, production signing or compatibility across a range of devices.
 
 ## Repository and financial review
 
