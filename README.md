@@ -1,6 +1,6 @@
-# Android build rescue · Missing AAPT2 repository
+# Android build rescue · SDK setup and AAPT2 resolution
 
-A technical demonstration by [NaagDev](https://github.com/NaagDev), part of Project Zero to Wealth. This is an original, single-activity Android app with no client code, paid engagement or third-party runtime dependencies.
+An independent technical demonstration by [NaagDev](https://github.com/NaagDev), part of Project Zero to Wealth. We created this single-activity Android app for the demonstration. It contains no client code or third-party runtime dependencies and represents no previous paid client work.
 
 **Physical Android test passed.** The tester installed the debug APK from the repaired run on one Android phone and opened the app successfully. See the [technical acceptance report](ACCEPTANCE.md) and [three device test screenshots](evidence/actions.md#screenshot-review).
 
@@ -12,6 +12,8 @@ A technical demonstration by [NaagDev](https://github.com/NaagDev), part of Proj
 | [Repaired run](https://github.com/NaagDev/github-actions-build-rescue/actions/runs/49893393513) · [a2906ea](https://github.com/NaagDev/github-actions-build-rescue/commit/a2906eaf8ad5c544137a54bfb026073443ee57eb) | Passed | The job confirmed the expected AAPT2 failure, restored the repository declaration, built and verified the debug APK. |
 
 [Runner evidence and APK fingerprints](evidence/actions.md) · [Review the changes](https://github.com/NaagDev/github-actions-build-rescue/compare/70604be...a2906ea)
+
+GitHub limits log and artifact retention. The [saved excerpts](evidence/actions.md) and [local reproduction steps](#reproduce-on-linux) remain useful after downloads expire.
 
 ### 1. The shell could not find sdkmanager
 
@@ -42,10 +44,10 @@ This makes Google's Maven repository available for AAPT2. Keep the plugin reposi
 
 ## Reproduce on Linux
 
-Use a fresh copy, Git, Bash, JDK 21 and an Android SDK with `ANDROID_HOME` set. Install platform 35, platform-tools and Build Tools 35.0.0. The checked-in wrapper downloads Gradle 8.10.2 and checks its SHA-256. The build uses Android Gradle Plugin 8.8.2. Allow network access to Gradle, Google Maven and Maven Central.
+Use a fresh copy, Git, Bash, JDK 21 and Android SDK Command-Line Tools (latest) with `ANDROID_HOME` set. Install platform 35, platform-tools and Build Tools 35.0.0. The checked-in wrapper downloads Gradle 8.10.2 and checks its SHA-256. The build uses Android Gradle Plugin 8.8.2. Allow network access to Gradle, Google Maven and Maven Central.
 
 ```bash
-sdkmanager 'platforms;android-35' 'platform-tools' 'build-tools;35.0.0'
+"$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'platforms;android-35' 'platform-tools' 'build-tools;35.0.0'
 chmod +x gradlew
 ./gradlew --version
 git apply -R repair.patch
@@ -75,7 +77,7 @@ The APK is at `build/outputs/apk/debug/build-rescue-debug.apk`. Each fresh machi
 
 ## Repeat the device check
 
-The tester transferred the extracted APK to a phone and installed it manually. To repeat the check with ADB on an Android 7.0 or newer test device, run the following from the project root after building. Confirm the app opens and displays the NaagDev Build Rescue message. This check covers installation and initial launch only.
+The tester transferred the extracted APK to a phone and installed it manually. To repeat the check with ADB on an Android 7.0 or newer test device, run the following from the project root after building. Confirm the app opens and displays the NaagDev Build Rescue message. This check covers installation and initial launch on one phone. We did not test extended runtime stability, production signing or Google Play deployment.
 
 ```bash
 adb install build/outputs/apk/debug/build-rescue-debug.apk

@@ -1,6 +1,6 @@
 # Technical acceptance · Android build rescue
 
-**Passed for the demonstration scope.** The repaired GitHub Actions job built a debug APK and verified its signature. The tester then installed the artifact on one physical Android phone and launched the app successfully.
+**Passed for the demonstration scope.** The repaired GitHub Actions job built a debug APK and verified its signature. The tester then installed the extracted APK on one physical Android phone and launched the app successfully.
 
 This is an independent NaagDev technical demonstration under Project Zero to Wealth. It contains no paid client work.
 
@@ -24,10 +24,10 @@ The original runner could not find `sdkmanager`. The fix checks installed SDK pa
 
 [APK checksums, certificate fingerprint and manual test record](evidence/actions.md)
 
-The device result comes from the tester’s report and [three cropped screenshots](evidence/actions.md#screenshot-review) showing the extracted APK, launcher entry and open app. The test did not assess extended runtime stability, production signing or compatibility across a range of devices.
+The device result comes from the tester’s report and [three cropped screenshots](evidence/actions.md#screenshot-review) showing the extracted APK, launcher entry and open app. The test did not assess extended runtime stability, production signing, Google Play deployment or compatibility across a range of devices.
 
-## Repository and financial review
+## Workflow permissions and usage
 
-The repository was private at review. The workflow runs manually, requests read-only repository contents, disables checkout credential persistence and pins actions to commit hashes. The tracked-file review found no signing keystores or common credential patterns. Pattern checks provide limited assurance.
+The workflow runs manually, requests read-only repository contents, disables checkout credential persistence and pins actions to commit hashes. The tracked-file review found no signing keystores or common credential patterns. Pattern checks provide limited assurance.
 
-Two Ubuntu jobs used 80 seconds of observed job time. The organization billing API returned HTTP 403. **The GitHub billing dashboard check remains open** for actual metered usage and any charges. Job duration alone cannot establish cost.
+Two Ubuntu jobs used 80 seconds of observed job time. Job time alone does not establish billable usage or cost.

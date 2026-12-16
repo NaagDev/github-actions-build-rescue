@@ -35,7 +35,7 @@ Number of signers: 1
 
 ## Download verification
 
-[rescue-debug artifact](https://github.com/NaagDev/github-actions-build-rescue/actions/runs/49893393513/artifacts/17044453443) · 3,536 bytes compressed · GitHub reported expiry on 17 December 2026 at 20:11:06 UTC. Access requires repository permission. The hashes below remain useful for comparing retained copies.
+GitHub set retention on the 3,536-byte `rescue-debug` ZIP to one day. The hashes below identify the original download. To produce a new APK, follow the [local build instructions](../README.md#reproduce-on-linux). Compare new builds with their own verification logs.
 
 | SHA-256 input | Digest |
 | --- | --- |
@@ -51,7 +51,7 @@ The [local signature log](signature.txt) belongs to a separate local build with 
 
 **Passed on one physical Android phone, as reported by the tester.** The tester downloaded the artifact directly from [run 49893393513](https://github.com/NaagDev/github-actions-build-rescue/actions/runs/49893393513), extracted `build-rescue-debug.apk`, transferred it to the phone, installed it and successfully opened Build Rescue.
 
-The tester performed this check manually after the workflow finished. The hashes above identify the independently checked download. No separate checksum was recorded on the phone. This test covered initial launch on one device. Extended runtime stability, compatibility across devices and production signing were outside its scope.
+The tester performed this check manually after the workflow finished. The hashes above identify the independently checked download. No separate checksum was recorded on the phone. This test covered initial launch on one device. Extended runtime stability, compatibility across devices, production signing and Google Play deployment were outside its scope.
 
 ### Screenshot review
 
