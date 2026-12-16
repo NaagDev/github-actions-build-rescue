@@ -2,7 +2,7 @@
 
 A technical demonstration by [NaagDev](https://github.com/NaagDev), part of Project Zero to Wealth. This is an original, single-activity Android app with no client code, paid engagement or third-party runtime dependencies.
 
-**Physical Android test passed.** The tester installed the debug APK from the repaired run on one Android phone and opened the app successfully. See the [technical acceptance report](ACCEPTANCE.md) and [manual test record with screenshot observations](evidence/actions.md#physical-android-test).
+**Physical Android test passed.** The tester installed the debug APK from the repaired run on one Android phone and opened the app successfully. See the [technical acceptance report](ACCEPTANCE.md) and [three device test screenshots](evidence/actions.md#screenshot-review).
 
 ## What failed on GitHub Actions
 
@@ -66,6 +66,12 @@ git apply repair.patch
 | [APK verification](evidence/signature.txt) | Exit 0, one Android Debug signer, APK Signature Scheme v2 |
 
 The APK is at `build/outputs/apk/debug/build-rescue-debug.apk`. Each fresh machine can generate a different debug key and file digest. Compare the SHA-256 to the log from the **same build**. A valid debug signature confirms integrity and does not establish publisher identity. Never distribute a debug key or use it for releases.
+
+## Physical device evidence
+
+| Extracted APK | Android launcher | First launch |
+| :---: | :---: | :---: |
+| ![build-rescue-debug.apk](evidence/screenshots/01-apk.png) | ![Build Rescue icon](evidence/screenshots/02-launcher.png) | ![NaagDev Build Rescue technical demo](evidence/screenshots/03-launch.png) |
 
 ## Repeat the device check
 
