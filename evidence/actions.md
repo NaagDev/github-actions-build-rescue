@@ -43,6 +43,12 @@ Number of signers: 1
 | build-rescue-debug.apk | `920f8c8328acf5e3d834266a3f0bf7d5ba11d4253544ae139c70b74aa2123d05` |
 | Android Debug certificate | `5fa8afadd86c926bc64609866b240d41c2944eb0c8b45073985cb4b3810f15a2` |
 
-After download, the ZIP matched GitHub's artifact digest. The extracted APK matched the runner's file hash. Android Build Tools 35.0.0 independently verified one v2 signer with the certificate digest above. The APK passed `zipalign -c 4`. Manifest inspection confirmed package `dev.naag.rescue`, minimum API 24, target API 35 and launcher `dev.naag.rescue.MainActivity`. Device installation and launch were not tested.
+After download, the ZIP matched GitHub's artifact digest. The extracted APK matched the runner's file hash. Android Build Tools 35.0.0 independently verified one v2 signer with the certificate digest above. The APK passed `zipalign -c 4`. Manifest inspection confirmed package `dev.naag.rescue`, minimum API 24, target API 35 and launcher `dev.naag.rescue.MainActivity`.
 
 The [local signature log](signature.txt) belongs to a separate local build with its own debug key. Use these Actions fingerprints for the downloaded artifact.
+
+## Physical Android test
+
+**Passed on one physical Android phone, as reported by the tester.** The tester downloaded the artifact directly from [run 49893393513](https://github.com/NaagDev/github-actions-build-rescue/actions/runs/49893393513), extracted `build-rescue-debug.apk`, transferred it to the phone, installed it and successfully opened Build Rescue.
+
+The tester performed this check manually after the workflow finished. The hashes above identify the independently checked download. No separate checksum was recorded on the phone. This test covered initial launch on one device. Extended runtime stability, compatibility across devices and production signing were outside its scope.
