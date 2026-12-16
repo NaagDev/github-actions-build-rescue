@@ -8,7 +8,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
@@ -18,7 +18,24 @@ jobs:
           distribution: temurin
           java-version: '21'
       - name: Ensure Android SDK packages
-        run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+        run: |
+          sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          echo "ANDROID_HOME=$sdk" >> "$GITHUB_ENV"
+          if [[ ! -f "$sdk/platforms/android-35/android.jar" || ! -x "$sdk/build-tools/35.0.0/apksigner" ]]; then
+            "$sdk/cmdline-tools/latest/bin/sdkmanager" 'platforms;android-35' 'build-tools;35.0.0'
+          fi
+      - name: Confirm the missing AAPT2 repository failure
+        run: |
+          git apply -R repair.patch
+          log="$RUNNER_TEMP/baseline.log"
+          status=0
+          ./gradlew clean assembleDebug > "$log" 2>&1 || status=$?
+          cat "$log"
+          echo "Baseline Gradle exit code $status"
+          test "$status" -eq 1
+          grep -F "Cannot resolve external dependency com.android.tools.build:aapt2:8.8.2-12006047 because no repositories are defined." "$log"
+          git apply repair.patch
+          git diff --exit-code -- settings.gradle
       - name: Build debug APK
         run: ./gradlew clean assembleDebug
       - name: Verify APK
