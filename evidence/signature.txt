@@ -1,0 +1,18 @@
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: C=US, O=Android, CN=Android Debug
+Signer #1 certificate SHA-256 digest: 1280053fa49ab6d5ec82def6a4288032744bc97748b1dc26b15cf0b8e3b58283
+Signer #1 certificate SHA-1 digest: cd03e55fe500ed2702bf23ff65f37205743fb677
+Signer #1 certificate MD5 digest: effb602df1bcc4253b09ad5a8fa1db52
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 2048
+Signer #1 public key SHA-256 digest: 8fb1a9d630ed54a34777f37c66547c03ed2d6a91f4cd9298aa17460d4a1e27f0
+Signer #1 public key SHA-1 digest: d449baddf97879e72073ace4a1ee6c23b80665ad
+Signer #1 public key MD5 digest: e5fa5768d6814fb3a854374d6c476bfe
+edda09a350a8aeed2f50ab57f01e9e4c82eb9036d6c731b1af7c540b52b8996a  build/outputs/apk/debug/build-rescue-debug.apk
